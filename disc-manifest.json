@@ -1,0 +1,13 @@
+{
+  "title": "Halo 4",
+  "title_id": "4D530919",
+  "version": "0.0.0.15",
+  "discs": {
+    "1": {
+      "media_id": "1C9D20BC",
+      "executables": {
+        "default.xex": "cc9d2ca4ff8c70eb7ece86729a6da8f0b2a49201ca1a7385cf64dc4666183d6b"
+      }
+    }
+  }
+}

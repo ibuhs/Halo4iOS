@@ -1,0 +1,33 @@
+template_dir = "templates"
+
+[project]
+name = "halo4"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+setjmp_address = 0x8328A270
+longjmp_address = 0x82B36EA0
+
+# sub_8284BEB0: the table has no bounds check, and one of its ten entries was found.
+[[entrypoint.switch_tables]]
+address = 0x8284BF00
+register = 11
+labels = [
+  0x8284BF34, 0x8284BF3C, 0x8284C0C8, 0x8284BF2C, 0x8284C0C8, 0x8284BF4C, 0x8284C0C8, 0x8284BF4C,
+  0x8284C038, 0x8284C050,
+]
+
+[vector_math]
+vexptefp = "exact"
+
+[shim]
+# XAPI fibers. The guest SwitchToFiber ends in a hand-written context switch that a
+# recompiled program cannot run, so all five go native.
+ConvertThreadToFiber = 0x83286E80
+ConvertFiberToThread = 0x83286F10
+CreateFiber          = 0x83286F60
+DeleteFiber          = 0x83287040
+SwitchToFiber        = 0x832870A0
